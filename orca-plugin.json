@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 2,
+  "id": "serpiff",
+  "name": "serpiff",
+  "version": "0.1.0",
+  "description": "Opens the focused workspace as a serpiff Review in an Orca browser tab, beside the terminal (run it again to close the tab); failures and notices are shown in a dialog. macOS (Apple Silicon) only.",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.258" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [{ "kind": "storage:own" }, { "kind": "settings:own" }],
+  "contributes": {
+    "commands": [{ "id": "review.open", "title": "serpiff: Review this workspace", "when": "workspace" }],
+    "statusBarItems": [
+      {
+        "id": "review",
+        "text": "serpiff",
+        "icon": "branch",
+        "tooltip": "Open or close the serpiff Review of this workspace",
+        "command": "review.open"
+      }
+    ],
+    "settings": [
+      {
+        "key": "openMode",
+        "title": "How to open the Review tab",
+        "description": "Where the serpiff Review tab opens in the workspace.",
+        "type": "string",
+        "default": "split-right",
+        "enum": ["split-right", "full"],
+        "enumLabels": ["Split right", "Full-width tab"]
+      }
+    ]
+  }
+}
