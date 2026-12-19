@@ -54,17 +54,34 @@ Orca（1.4.258と1.4.311）は、コマンドパレットとステータスバ�
 gh release download -R serpiff/serpiff -p install.sh -O - | sh
 ```
 
-次にプラグインを入れます。Orcaのコミュニティカタログから入れるか（プラグインの一覧で`serpiff.serpiff`を探してください。Orcaの画面のどこに出るかは版によって違うかもしれません）、ターミナルで次を実行します。
+次にプラグインを入れます。Orcaには最初はコミュニティカタログが入っていないので、一度だけ足してから、そこから入れます。カタログを使わず、リポジトリから直接入れることもできます。
+
+Orcaの画面から:
+
+1. 設定のPlugins、Add marketplaceを開き、URLに`https://github.com/stablyai/orca-community-plugins.git`、Refに`main`を入れます。これは一度だけで済みます。
+2. `serpiff`を検索して、Installを押します。
+
+プラグインのページは<https://orca.dev/plugins/serpiff/orca-plugin>です。ページの「Open in Orca」のリンクは`orca://plugins/serpiff.serpiff?catalog=community`です（先に手順1でカタログを足してください）。ページには「Community · unreviewed」と「Full access」と出ます。プラグインは審査を受けておらず（コミュニティカタログは自動で作られ、自動の検査だけを通ります）、あなたのユーザーと同じ権限でコードを動かします（下の「権限」を参照）。
+
+ターミナルでは、カタログを一度だけ足します。
+
+```sh
+orca plugin catalog add stablyai/orca-community-plugins
+```
+
+`approval_required`（終了コード3）で止まり、そのURLとブランチのfingerprintを`--approve <fingerprint>`に付けて実行し直すまで足されません。カタログを足すと、Orcaがそのカタログの載せるリポジトリからプラグインを入れて自動で更新するようになるためです。そのあとは`orca plugin install serpiff.serpiff`でカタログから入れられます。
+
+カタログを使わず、リポジトリから直接入れるなら次を実行します。
 
 ```sh
 orca plugin install serpiff/orca-plugin
 ```
 
-（カタログに載れば、カタログのidの`orca plugin install serpiff.serpiff`でも入れられます。）Orcaがプラグインに与える権限を表示して承認を求めます。ターミナルの`orca plugin install`は、コードを動かすプラグインでは終了コード3で止まり、与える権限と、`--approve <fingerprint>`を付けて実行し直すコマンドを表示します。内容を確かめて、そのコマンドを自分で実行してください。
+Orcaがプラグインに与える権限を表示して承認を求めます。ターミナルの`orca plugin install`は、コードを動かすプラグインでは終了コード3で止まり、与える権限と、`--approve <fingerprint>`を付けて実行し直すコマンドを表示します。内容を確かめて、そのコマンドを自分で実行してください。
 
 ## 更新
 
-カタログから入れたプラグインは自動で更新されます。ターミナルから入れたものは`orca plugin update --all`（または`orca plugin update <plugin-key>`）で更新します。求めるもの（新しい権限、実行の水準の引き上げ、新しいコマンド、ショートカット、パネル）が増える更新は、承認し直すまで止まり（`orca plugin update`は終了コード3で`--approve`付きのコマンドを表示します）、それまで動いていた版が動き続けます。
+カタログから入れたもの（Orcaの画面から、または`orca plugin install serpiff.serpiff`）は自動で更新されます。リポジトリから直接入れたもの（`orca plugin install serpiff/orca-plugin`）は`orca plugin update --all`（または`orca plugin update <plugin-key>`）で更新します。求めるもの（新しい権限、実行の水準の引き上げ、新しいコマンド、ショートカット、パネル）が増える更新は、承認し直すまで止まり（`orca plugin update`は終了コード3で`--approve`付きのコマンドを表示します）、それまで動いていた版が動き続けます。
 
 ## 権限
 

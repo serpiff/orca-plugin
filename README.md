@@ -85,17 +85,34 @@ First install serpiff itself (it goes to `/Applications`, and `serp` is also lin
 gh release download -R serpiff/serpiff -p install.sh -O - | sh
 ```
 
-Then install the plugin, either from Orca's community catalog (look for `serpiff.serpiff` in the plugin list; where it appears in Orca's screens may differ by version) or from a terminal:
+Then install the plugin. Orca does not come with the community catalog, so add it once and then install from it. You can also install straight from the repository, without the catalog.
+
+In the Orca app:
+
+1. Open Settings, then Plugins, then Add marketplace. Enter the URL `https://github.com/stablyai/orca-community-plugins.git` and the Ref `main`. This is needed only once.
+2. Search for `serpiff` and click Install.
+
+The plugin's page is <https://orca.dev/plugins/serpiff/orca-plugin>. Its "Open in Orca" link is `orca://plugins/serpiff.serpiff?catalog=community` (add the catalog first, step 1). The page shows "Community · unreviewed" and "Full access": the plugin has not been reviewed (the community catalog is built automatically and only runs automated checks), and it runs code with your user's access (see Access below).
+
+From a terminal, add the catalog once:
+
+```sh
+orca plugin catalog add stablyai/orca-community-plugins
+```
+
+This stops with `approval_required` (exit code 3) until you run it again with `--approve <fingerprint>` for that URL and branch: adding a catalog lets Orca install and auto-update plugins from the repositories it lists. After that, `orca plugin install serpiff.serpiff` installs from the catalog.
+
+Or install straight from the repository, with no catalog:
 
 ```sh
 orca plugin install serpiff/orca-plugin
 ```
 
-(`orca plugin install serpiff.serpiff`, the catalog id, works too once the catalog lists it.) Orca shows what the plugin is granted and asks you to approve it. In a terminal, `orca plugin install` stops with exit code 3 for a plugin that runs code, prints what it would be granted and the exact command to run again with `--approve <fingerprint>`; check the list, then run that command yourself.
+Orca shows what the plugin is granted and asks you to approve it. In a terminal, `orca plugin install` stops with exit code 3 for a plugin that runs code, prints what it would be granted and the exact command to run again with `--approve <fingerprint>`; check the list, then run that command yourself.
 
 ## Updates
 
-A plugin installed from the catalog is updated automatically. One installed from the terminal is updated with `orca plugin update --all` (or `orca plugin update <plugin-key>`). An update that asks for more (new capabilities, a higher execution level, new commands, shortcuts or panels) stops until you approve it again (`orca plugin update` exits with code 3 and prints the `--approve` command), and the version that was running keeps running.
+A plugin installed from the catalog (from the Orca app, or with `orca plugin install serpiff.serpiff`) is updated automatically. One installed straight from the repository (`orca plugin install serpiff/orca-plugin`) is updated with `orca plugin update --all` (or `orca plugin update <plugin-key>`). An update that asks for more (new capabilities, a higher execution level, new commands, shortcuts or panels) stops until you approve it again (`orca plugin update` exits with code 3 and prints the `--approve` command), and the version that was running keeps running.
 
 ## Access
 

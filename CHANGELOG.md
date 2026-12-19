@@ -4,6 +4,13 @@ User-facing changes to the serpiff Orca plugin, listed by version. The format fo
 
 English | [日本語](CHANGELOG-ja.md)
 
+## [0.1.1] - 2026-12-19
+
+### Changed
+
+- The plugin's page on orca.dev now shows an icon, a cover image and six screenshots
+- The README's install steps are rewritten. Orca does not come with the community catalog, so they add it once and then install from the Orca app (Settings, Plugins) or a terminal. They also cover installing straight from the repository without the catalog, and how each way is updated
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
